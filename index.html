@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NAZARSOL ($NAZAR) — Cyber Shield on Solana</title>
+  <style>
+    :root {
+      --bg-dark: #050d17;
+      --bg-mid: #091d2e;
+      --cyan: #2de2ff;
+      --cyan-soft: rgba(45, 226, 255, 0.28);
+      --gold: #ffd466;
+      --gold-deep: #d89b28;
+      --blue-eye: #1454d6;
+      --text-main: #f4f8ff;
+      --text-muted: #9eb6cc;
+      --glass: rgba(8, 25, 42, 0.72);
+      --border-glow: rgba(58, 223, 255, 0.55);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 72% 42%, rgba(20, 120, 210, 0.26), transparent 45%),
+        radial-gradient(circle at 18% 15%, rgba(45, 226, 255, 0.14), transparent 40%),
+        linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-mid) 55%, #040b14 100%);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(45, 226, 255, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(45, 226, 255, 0.07) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(circle at 60% 45%, #000 35%, transparent 92%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .page {
+      position: relative;
+      z-index: 2;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 26px 24px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .top-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 10px 18px;
+      border-radius: 12px;
+      background: var(--glass);
+      border: 1px solid var(--border-glow);
+      box-shadow: 0 0 24px rgba(45, 226, 255, 0.16);
+      width: fit-content;
+      backdrop-filter: blur(10px);
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      font-size: 0.98rem;
+    }
+
+    .divider-v {
+      width: 1px;
+      height: 18px;
+      background: rgba(158, 182, 204, 0.35);
+    }
+
+    .network-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      font-size: 0.92rem;
+      color: #dff7ff;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 4.6vw, 3.85rem);
+      line-height: 1.06;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: var(--gold);
+      text-shadow: 0 0 26px rgba(255, 212, 102, 0.25), 0 4px 18px rgba(0, 0, 0, 0.65);
+      margin-bottom: 18px;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 1.6vw, 1.32rem);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #e8f4ff;
+      line-height: 1.45;
+    }
+
+    .shield-stage {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 330px;
+    }
+
+    .shield-svg {
+      width: min(390px, 92vw);
+      height: auto;
+      filter: drop-shadow(0 0 28px rgba(45, 226, 255, 0.35));
+    }
+
+    .orbit-slow {
+      transform-origin: 210px 210px;
+      animation: spinSlow 28s linear infinite;
+    }
+
+    .pulse-ring {
+      transform-origin: 210px 210px;
+      animation: pulseScale 3.4s ease-in-out infinite;
+    }
+
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
+    @keyframes pulseScale {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.04); opacity: 1; }
+    }
+
+    .ca-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .ca-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 10px 14px 10px 22px;
+      border-radius: 14px;
+      background: rgba(6, 20, 34, 0.86);
+      border: 1.5px solid var(--border-glow);
+      box-shadow: 0 0 26px rgba(45, 226, 255, 0.2), inset 0 0 14px rgba(45, 226, 255, 0.12);
+      max-width: 100%;
+    }
+
+    .ca-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: clamp(0.78rem, 1.35vw, 1.02rem);
+      color: #eef8ff;
+      word-break: break-all;
+    }
+
+    .copy-btn {
+      background: linear-gradient(180deg, #2589b8 0%, #14547a 100%);
+      color: #fff;
+      border: 1px solid rgba(120, 238, 255, 0.65);
+      border-radius: 9px;
+      padding: 9px 18px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      box-shadow: 0 0 14px rgba(45, 226, 255, 0.3);
+    }
+
+    .copy-btn:hover { transform: translateY(-1px); box-shadow: 0 0 22px rgba(45, 226, 255, 0.55); }
+    .copy-btn.copied { background: linear-gradient(180deg, #1ea97c 0%, #116b4e 100%); }
+
+    .tokenomics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .tok-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: linear-gradient(160deg, rgba(13, 41, 66, 0.86), rgba(6, 19, 33, 0.92));
+      border: 1.5px solid var(--border-glow);
+      box-shadow: 0 0 22px rgba(45, 226, 255, 0.16), inset 0 0 14px rgba(45, 226, 255, 0.08);
+    }
+
+    .tok-left { display: flex; align-items: center; gap: 12px; }
+    .tok-title { font-size: clamp(0.86rem, 1.15vw, 1.04rem); font-weight: 800; letter-spacing: 0.02em; color: #f6fbff; }
+    .tok-sub { font-size: 0.88rem; color: var(--text-muted); margin-top: 2px; }
+
+    .lore-section {
+      position: relative;
+      padding: 24px 26px;
+      border-radius: 18px;
+      background: linear-gradient(155deg, rgba(11, 36, 59, 0.84), rgba(5, 16, 29, 0.92));
+      border: 1.5px solid var(--border-glow);
+      box-shadow: 0 0 28px rgba(45, 226, 255, 0.15), inset 0 0 18px rgba(45, 226, 255, 0.08);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .lore-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .lore-heading {
+      font-size: clamp(1.15rem, 2vw, 1.5rem);
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #f3f9ff;
+      margin-bottom: 8px;
+    }
+
+    .lore-copy {
+      color: #c6d9eb;
+      font-size: 0.98rem;
+      line-height: 1.65;
+      max-width: 82ch;
+    }
+
+    .footer-wrap {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .social-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 11px 20px;
+      border-radius: 12px;
+      background: rgba(6, 20, 34, 0.88);
+      border: 1.5px solid var(--border-glow);
+      box-shadow: 0 0 20px rgba(45, 226, 255, 0.18);
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .social-bar a {
+      color: #eef8ff;
+      text-decoration: none;
+      transition: color 0.18s ease;
+    }
+
+    .social-bar a:hover { color: var(--gold); }
+
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; text-align: center; }
+      .top-bar { margin: 0 auto; }
+      .tokenomics { grid-template-columns: 1fr; }
+      .lore-section { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+      .footer-wrap { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-bg"></div>
+  <canvas id="particles"></canvas>
+
+  <main class="page">
+    <header class="top-bar">
+      <div class="brand-pill">
+        <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="14" fill="#1454d6" stroke="#4be8ff" stroke-width="2.5"/>
+          <circle cx="16" cy="16" r="7" fill="#ffd466"/>
+          <circle cx="16" cy="16" r="3.2" fill="#061224"/>
+        </svg>
+        <span>NAZARSOL ($NAZAR)</span>
+      </div>
+      <span class="divider-v"></span>
+      <div class="network-pill">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M5 7.5h12.5l2-2.5H7l-2 2.5zm0 5.7h14l-2-2.5H7l-2 2.5zm2 3.2l-2 2.5h12.5l2-2.5H7z" fill="url(#solGrad)"/>
+          <defs>
+            <linearGradient id="solGrad" x1="4" y1="4" x2="20" y2="20">
+              <stop offset="0%" stop-color="#00FFA3"/>
+              <stop offset="100%" stop-color="#DC1FFF"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span>SOLANA NETWORK</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h1 class="hero-title">Cyber Shield<br/>Against the Evil<br/>Eye and Rug-Pulls</h1>
+        <p class="hero-subtitle">Community-Driven Cyberpunk<br/>Web3 Project on Solana</p>
+      </div>
+
+      <div class="shield-stage">
+        <svg class="shield-svg" viewBox="0 0 420 420" aria-label="NAZARSOL Cyber Shield">
+          <defs>
+            <radialGradient id="eyeBlue" cx="50%" cy="45%" r="55%">
+              <stop offset="0%" stop-color="#358bff"/>
+              <stop offset="65%" stop-color="#1245b8"/>
+              <stop offset="100%" stop-color="#081a4a"/>
+            </radialGradient>
+            <radialGradient id="goldCore" cx="45%" cy="40%" r="60%">
+              <stop offset="0%" stop-color="#fff0a6"/>
+              <stop offset="55%" stop-color="#f2b830"/>
+              <stop offset="100%" stop-color="#9e620c"/>
+            </radialGradient>
+            <linearGradient id="rimGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffe699"/>
+              <stop offset="50%" stop-color="#c98a22"/>
+              <stop offset="100%" stop-color="#f8d46c"/>
+            </linearGradient>
+          </defs>
+
+          <g class="orbit-slow">
+            <circle cx="210" cy="210" r="184" fill="none" stroke="rgba(45,226,255,0.35)" stroke-width="2" stroke-dasharray="10 12"/>
+            <circle cx="210" cy="26" r="16" fill="#0b233a" stroke="#3be6ff" stroke-width="2"/>
+            <circle cx="394" cy="210" r="16" fill="#0b233a" stroke="#3be6ff" stroke-width="2"/>
+            <circle cx="210" cy="394" r="16" fill="#0b233a" stroke="#3be6ff" stroke-width="2"/>
+            <circle cx="26" cy="210" r="16" fill="#0b233a" stroke="#3be6ff" stroke-width="2"/>
+          </g>
+
+          <g class="pulse-ring">
+            <circle cx="210" cy="210" r="146" fill="none" stroke="#39e5ff" stroke-width="6" opacity="0.85"/>
+            <circle cx="210" cy="210" r="131" fill="none" stroke="url(#rimGold)" stroke-width="10"/>
+            <circle cx="210" cy="210" r="120" fill="url(#eyeBlue)"/>
+            <circle cx="210" cy="210" r="68" fill="#0a1833" stroke="#7ceeff" stroke-width="4"/>
+            <circle cx="210" cy="210" r="54" fill="url(#goldCore)"/>
+            <circle cx="210" cy="210" r="24" fill="#061224"/>
+            <circle cx="195" cy="193" r="9" fill="#ffffff" opacity="0.85"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <div class="ca-wrap">
+      <div class="ca-bar">
+        <span class="ca-text" id="caAddress">CA: Gb9zznUJ1RVqtS48hb24sLCyGXbR7tPmjQx5YSotpump</span>
+        <button class="copy-btn" id="copyBtn" type="button">Copy CA</button>
+      </div>
+    </div>
+
+    <section class="tokenomics" aria-label="Tokenomics">
+      <article class="tok-card">
+        <div class="tok-left">
+          <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+            <path d="M18 4l11 5v8c0 8-4.7 13.4-11 15-6.3-1.6-11-7-11-15V9l11-5z" fill="#183f66" stroke="#45e6ff" stroke-width="2"/>
+            <path d="M13.5 18.5l3.2 3.2 6.2-6.6" fill="none" stroke="#ffd466" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <div class="tok-title">EVIL EYE PROTECTION - 85%</div>
+            <div class="tok-sub">Community &amp; Liquidity</div>
+          </div>
+        </div>
+        <svg width="68" height="30" viewBox="0 0 68 30" aria-hidden="true">
+          <polyline points="2,24 18,18 32,21 48,10 66,5" fill="none" stroke="#3be6ff" stroke-width="2.5"/>
+        </svg>
+      </article>
+
+      <article class="tok-card">
+        <div class="tok-left">
+          <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+            <path d="M18 4l11 5v8c0 8-4.7 13.4-11 15-6.3-1.6-11-7-11-15V9l11-5z" fill="#4f3b14" stroke="#ffd466" stroke-width="2"/>
+            <path d="M19.5 11l-7 8h5.5l-1.5 7 7-8h-5.5l1.5-7z" fill="#ffd466"/>
+          </svg>
+          <div>
+            <div class="tok-title">NAZAR SHIELD - 10%</div>
+            <div class="tok-sub">Treasury &amp; Ecosystem</div>
+          </div>
+        </div>
+        <svg width="62" height="30" viewBox="0 0 62 30" aria-hidden="true">
+          <rect x="4" y="18" width="8" height="10" rx="1.5" fill="#2589b8"/>
+          <rect x="17" y="13" width="8" height="15" rx="1.5" fill="#32b8e6"/>
+          <rect x="30" y="9" width="8" height="19" rx="1.5" fill="#45e6ff"/>
+          <rect x="43" y="4" width="8" height="24" rx="1.5" fill="#ffd466"/>
+        </svg>
+      </article>
+
+      <article class="tok-card">
+        <div class="tok-left">
+          <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+            <path d="M7 20l14-7v14L7 20z" fill="#ffd466"/>
+            <rect x="21" y="15" width="5" height="10" rx="2" fill="#45e6ff"/>
+            <path d="M11 25l2 7h5l-1-7" fill="#d89b28"/>
+          </svg>
+          <div>
+            <div class="tok-title">MARKETING - 5%</div>
+            <div class="tok-sub">Growth &amp; Promotion</div>
+          </div>
+        </div>
+        <svg width="62" height="30" viewBox="0 0 62 30" aria-hidden="true">
+          <rect x="4" y="20" width="8" height="8" rx="1.5" fill="#2589b8"/>
+          <rect x="17" y="15" width="8" height="13" rx="1.5" fill="#32b8e6"/>
+          <rect x="30" y="10" width="8" height="18" rx="1.5" fill="#45e6ff"/>
+          <polyline points="43,14 50,8 57,4" fill="none" stroke="#ffd466" stroke-width="2.5"/>
+        </svg>
+      </article>
+    </section>
+
+    <section class="lore-section" aria-label="The Lore">
+      <svg width="68" height="68" viewBox="0 0 72 72" aria-hidden="true">
+        <circle cx="36" cy="36" r="32" fill="rgba(20,84,214,0.22)" stroke="#3be6ff" stroke-width="2"/>
+        <ellipse cx="36" cy="36" rx="21" ry="12" fill="#0d2f66" stroke="#ffd466" stroke-width="2"/>
+        <circle cx="36" cy="36" r="7.5" fill="#ffd466"/>
+        <circle cx="36" cy="36" r="3.4" fill="#061224"/>
+      </svg>
+      <div>
+        <div class="lore-badge">The Lore // Ancient Guardian</div>
+        <h2 class="lore-heading">Ancient Protection, Now in Your Wallet</h2>
+        <p class="lore-copy">
+          Since antiquity, the single eye has stood watch—an ancient talisman built to deflect envy, malice, and unseen traps before they could strike. On Solana, that vigilance evolves into code: <strong>NAZARSOL</strong> steps into your wallets to guard holders against rug-pulls, bad actors, and chaos on-chain.
+        </p>
+      </div>
+    </section>
+
+    <div class="footer-wrap">
+      <footer class="social-bar">
+        <a href="https://x.com/NAZARSOLni" target="_blank" rel="noopener noreferrer">X: @NAZARSOLni</a>
+        <span class="divider-v"></span>
+        <a href="https://t.me/+oZ0I3MGZv1VlMTFk" target="_blank" rel="noopener noreferrer">TG: t.me/+oZ0I3MGZv1VlMTFk</a>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    const copyBtn = document.getElementById("copyBtn");
+    const caText = "Gb9zznUJ1RVqtS48hb24sLCyGXbR7tPmjQx5YSotpump";
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(caText);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = caText;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      copyBtn.textContent = "Copied!";
+      copyBtn.classList.add("copied");
+      setTimeout(() => {
+        copyBtn.textContent = "Copy CA";
+        copyBtn.classList.remove("copied");
+      }, 1800);
+    });
+
+    const canvas = document.getElementById("particles");
+    const ctx = canvas.getContext("2d");
+    let dots = [];
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      dots = Array.from({ length: 45 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.8 + 0.6,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        a: Math.random() * 0.65 + 0.2
+      }));
+    }
+    function loop() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const d of dots) {
+        d.x = (d.x + d.vx + canvas.width) % canvas.width;
+        d.y = (d.y + d.vy + canvas.height) % canvas.height;
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(110, 236, 255, ${d.a})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(loop);
+    }
+    window.addEventListener("resize", resize);
+    resize();
+    loop();
+  </script>
+</body>
+</html>
